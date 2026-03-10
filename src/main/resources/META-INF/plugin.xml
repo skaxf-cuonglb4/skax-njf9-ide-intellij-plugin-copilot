@@ -1,0 +1,133 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.nexcore.nexcore</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Nexcore</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.nexcore.com">Nexcore</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description>Nexcore plugin for IntelliJ IDEA - Business value creator at your side</description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Application Services -->
+        <applicationService serviceImplementation="com.nexcore.nexcore.services.AuthStateService"/>
+        <applicationService serviceImplementation="com.nexcore.nexcore.services.PluginConfigurationService"/>
+        <applicationService serviceImplementation="com.nexcore.nexcore.config.NexcoreSettings"/>
+        <applicationService serviceImplementation="com.nexcore.nexcore.config.NexcoreFileState"/>
+
+        <!-- Tool Window Registration -->
+        <toolWindow id="Nexcore"
+                    anchor="left"
+                    icon="com.nexcore.nexcore.icons.PluginIcons.TOOL_WINDOW"
+                    factoryClass="com.nexcore.nexcore.toolwindow.CodeAnalyzerToolWindowFactory"/>
+
+        <!-- Bottom Panel Tool Windows (like Console, Terminal) -->
+        <toolWindow id="DB Assist"
+                    anchor="bottom"
+                    icon="com.nexcore.nexcore.icons.PluginIcons.TOOL_WINDOW"
+                    factoryClass="com.nexcore.nexcore.toolwindow.DBAssistToolWindowFactory"/>
+
+        <toolWindow id="IO Assist"
+                    anchor="bottom"
+                    icon="com.nexcore.nexcore.icons.PluginIcons.TOOL_WINDOW"
+                    factoryClass="com.nexcore.nexcore.toolwindow.IOAssistToolWindowFactory"/>
+
+        <toolWindow id="Service Assist"
+                    anchor="bottom"
+                    icon="com.nexcore.nexcore.icons.PluginIcons.TOOL_WINDOW"
+                    factoryClass="com.nexcore.nexcore.toolwindow.ServiceAssistToolWindowFactory"/>
+
+        <toolWindow id="Code Assist"
+                    anchor="bottom"
+                    icon="com.nexcore.nexcore.icons.PluginIcons.TOOL_WINDOW"
+                    factoryClass="com.nexcore.nexcore.toolwindow.CodeAssistToolWindowFactory"/>
+
+        <!-- File Editor Provider for Class Diagrams -->
+        <fileEditorProvider implementation="com.nexcore.nexcore.ui.ClassDiagramFileEditorProvider"/>
+
+        <!-- File Editor Provider for Design View -->
+        <fileEditorProvider implementation="com.nexcore.nexcore.ui.DesignEditorProvider"/>
+    </extensions>
+
+    <!-- Actions -->
+    <actions>
+        <!-- Custom Main Menu - Only visible when user is authenticated -->
+        <group id="Nexcore.MainMenu"
+               class="com.nexcore.nexcore.actions.NEXCOREMenuGroup"
+               text="NEXCORE"
+               description="NEXCORE main menu"
+               popup="true">
+            <add-to-group group-id="MainMenu" anchor="after" relative-to-action="WindowMenu"/>
+
+            <!-- NEXCORE Java Online Project submenu -->
+            <group id="Nexcore.OnlineProject" text="NEXCORE Java Online Project..." popup="true">
+                <!-- Placeholder action - implement actual functionality as needed -->
+            </group>
+
+            <!-- DB Assist - Opens bottom panel -->
+            <action id="Nexcore.DBAssist" class="com.nexcore.nexcore.actions.DBAssistAction" text="DB Assist"
+                    description="Open DB Assist tool window"/>
+
+            <!-- IO Assist - Opens bottom panel -->
+            <action id="Nexcore.IOAssist" class="com.nexcore.nexcore.actions.IOAssistAction" text="IO Assist"
+                    description="Open IO Assist tool window"/>
+
+            <!-- Service Assist - Opens bottom panel -->
+            <action id="Nexcore.ServiceAssist" class="com.nexcore.nexcore.actions.ServiceAssistAction" text="Service Assist"
+                    description="Open Service Assist tool window"/>
+
+            <!-- Code Assist - Opens bottom panel -->
+            <action id="Nexcore.CodeAssist" class="com.nexcore.nexcore.actions.CodeAssistAction" text="Code Assist"
+                    description="Open Code Assist tool window"/>
+
+            <separator/>
+
+            <!-- Configuration -->
+            <action id="Nexcore.Configuration" class="com.nexcore.nexcore.actions.ConfigurationAction" text="Configuration"/>
+
+            <!-- Change Password -->
+            <action id="Nexcore.ChangePassword" class="com.nexcore.nexcore.actions.ChangePasswordAction" text="Change Password"/>
+
+            <!-- Reload Configuration (F05) -->
+            <action id="Nexcore.ReloadConfig" class="com.nexcore.nexcore.actions.ReloadConfigAction" text="Reload Configuration"
+                    description="Hot-reload plugin configuration without restarting"/>
+
+            <separator/>
+
+            <!-- Logout (F03) -->
+            <action id="Nexcore.Logout" class="com.nexcore.nexcore.actions.LogoutAction" text="Logout"
+                    description="Sign out from Nexcore"/>
+        </group>
+
+        <!-- Add Code Analyzer to Tools menu as well -->
+        <action id="Nexcore.OpenCodeAnalyzer"
+                class="com.nexcore.nexcore.actions.OpenCodeAnalyzerAction"
+                text="Open Code Analyzer"
+                description="Open the Code Analyzer tool window">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+
+        <!-- Open Design View - Context menu action for Java files -->
+        <action id="Nexcore.OpenDesignView"
+                class="com.nexcore.nexcore.actions.OpenDesignViewAction"
+                text="Open Design View"
+                description="Open this file in design editor"
+                icon="AllIcons.Actions.PreviewDetails">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>

@@ -1,0 +1,63 @@
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+.intellijPlatform/coroutines-javaagent.jar
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.libraries.lucene.common-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.libraries.microba-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.backend-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.kernel.backend-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.kernel.impl-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.rpc.backend-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.vcs.impl-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.vcs.impl.lang-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.vcs.impl.shared-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.vcs.log-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.platform.vcs.log.graph-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledModule-intellij.spellchecker-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/bundledPlugin-com.intellij.java-IU-253.31033.145.xml
+.intellijPlatform/localPlatformArtifacts/IU-253.31033.145/localIde-IU-IU-253.31033.145.xml
+.idea/.name
+.idea/gradle.xml
+.idea/kotlinc.xml
+.idea/misc.xml
+.idea/vcs.xml
